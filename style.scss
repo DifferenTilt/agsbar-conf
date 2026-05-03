@@ -1,0 +1,48 @@
+@use './assets/colors.scss' as *;
+
+$fg-color: #{"@theme_fg_color"};
+$bg-color: #{"@theme_bg_color"};
+
+window.Bar {
+  background: transparent;
+  /*color: $fg-color;*/
+  color: white;
+  font-weight: bold;
+
+  >centerbox {
+    background: transparent;
+    border-radius: 10px;
+    margin: 8px;
+  }
+
+  button {
+    border-radius: 8px;
+    margin: 2px;
+  }
+
+  Workspaces {
+    background: $workspaces-background-color;
+    border-radius: 100px;
+    padding: 3px 4px;
+
+    button {
+      min-width: 2px;
+      min-height: 2px;
+      padding: 0;
+      font-size: 0.75em;
+
+      &.focused {
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+      }
+
+      &.active {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      &.empty {
+        color: rgba(255, 255, 255, 0.3);
+      }
+    }
+  }
+}
